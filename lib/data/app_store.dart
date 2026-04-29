@@ -151,7 +151,10 @@ class AppStore extends ChangeNotifier {
 
   String _newId() {
     final rnd = Random.secure();
-    final n = rnd.nextInt(1 << 32);
+    // Use a literal instead of `1 << 32` so it doesn't overflow to `0`
+    // after compilation for the Web (dart2js uses 32-bit bitwise ops).
+    const max = 0x100000000; // 2^32
+    final n = rnd.nextInt(max);
     return '${DateTime.now().millisecondsSinceEpoch}_$n';
   }
 }
